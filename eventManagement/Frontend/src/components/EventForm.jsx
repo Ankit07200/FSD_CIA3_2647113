@@ -1,238 +1,134 @@
-function EventForm({
-  formData,
-  setFormData,
-  handleSubmit,
-  editId
-}) {
+function EventForm({ formData, setFormData, handleSubmit, editId }) {
 
   return (
-    <div className="bg-white rounded-2xl shadow-md p-6">
+    <div className="bg-white p-5 rounded-lg shadow">
 
-      {/* Heading */}
-      <div className="mb-6">
+      <h2 className="text-xl font-bold mb-2">
+        {editId ? "Edit Event" : "Add New Event"}
+      </h2>
 
-        <h2 className="text-xl font-bold text-slate-800">
-          {editId ? "Edit Event" : "Add New Event"}
-        </h2>
+      <p className="text-gray-500 mb-5">
+        {editId ? "Update event details" : "Enter event details"}
+      </p>
 
-        <p className="text-sm text-slate-500 mt-1">
-          {editId
-            ? "Update event information"
-            : "Enter event details below"}
-        </p>
-
-      </div>
-
-
-      <form onSubmit={handleSubmit} className="space-y-5">
+      <form onSubmit={handleSubmit} className="space-y-4">
 
         <div>
-          <label className="block text-sm font-medium text-slate-700 mb-2">
-            EventName
-          </label>
-
+          <label>Event Name</label>
           <input
             type="text"
             placeholder="Enter Event Name"
             value={formData.Eventname}
-            onChange={(e) => setFormData({
-              ...formData,
-              Eventname: e.target.value
-            })}
-            className="w-full border border-slate-300 rounded-lg px-4 py-3
-            outline-none focus:ring-2 focus:ring-blue-500"
+            onChange={(e) =>
+              setFormData({ ...formData, Eventname: e.target.value })
+            }
+            className="w-full border p-2 rounded"
             required
           />
-
         </div>
 
         <div>
-
-          <label className="block text-sm font-medium text-slate-700 mb-2">
-            EventType
-          </label>
-
+          <label>Event Type</label>
           <select
             value={formData.EventType}
-            onChange={(e) => setFormData({
-              ...formData,
-              EventType: e.target.value
-            })}
-            className="w-full border border-slate-300 rounded-lg px-4 py-3
-            bg-white outline-none focus:ring-2 focus:ring-blue-500"
-            required>
-
-            <option value="">
-              Select Event Type
-            </option>
-
-            <option value="Workshop">
-              Workshop
-            </option>
-
-            <option value="Hackathon">
-              Hackathon
-            </option>
-
-            <option value="Seminar">
-              Seminar
-            </option>
-
-            <option value="Masterclass">
-              Masterclass
-            </option>
-
-            <option value="Competition">
-              Competition
-            </option>
-
+            onChange={(e) =>
+              setFormData({ ...formData, EventType: e.target.value })
+            }
+            className="w-full border p-2 rounded"
+            required
+          >
+            <option value="">Select Event Type</option>
+            <option value="Workshop">Workshop</option>
+            <option value="Hackathon">Hackathon</option>
+            <option value="Seminar">Seminar</option>
+            <option value="Masterclass">Masterclass</option>
+            <option value="Competition">Competition</option>
           </select>
-
         </div>
 
         <div>
-
-          <label className="block text-sm font-medium text-slate-700 mb-2">
-            Resource Person
-          </label>
-
+          <label>Resource Person</label>
           <input
             type="text"
             placeholder="Enter Resource Person"
             value={formData.ResourcePerson}
-            onChange={(e) => setFormData({
-              ...formData,
-              ResourcePerson: e.target.value
-            })}
-            className="w-full border border-slate-300 rounded-lg px-4 py-3
-            outline-none focus:ring-2 focus:ring-blue-500"
+            onChange={(e) =>
+              setFormData({ ...formData, ResourcePerson: e.target.value })
+            }
+            className="w-full border p-2 rounded"
             required
           />
-
         </div>
 
-
         <div>
-
-          <label className="block text-sm font-medium text-slate-700 mb-2">
-            EventDate
-          </label>
-
+          <label>Event Date</label>
           <input
             type="date"
             value={formData.EventDate}
-            onChange={(e) => setFormData({
-              ...formData,
-              EventDate: e.target.value
-            })}
-            className="w-full border border-slate-300 rounded-lg px-4 py-3
-            outline-none focus:ring-2 focus:ring-blue-500"
+            onChange={(e) =>
+              setFormData({ ...formData, EventDate: e.target.value })
+            }
+            className="w-full border p-2 rounded"
             required
           />
-
         </div>
 
-
         <div>
-
-          <label className="block text-sm font-medium text-slate-700 mb-2">
-            Venue
-          </label>
-
+          <label>Venue</label>
           <input
             type="text"
             placeholder="Enter Venue"
             value={formData.Venue}
-            onChange={(e) => setFormData({
-              ...formData,
-              Venue: e.target.value
-            })}
-            className="w-full border border-slate-300 rounded-lg px-4 py-3
-            outline-none focus:ring-2 focus:ring-blue-500"
+            onChange={(e) =>
+              setFormData({ ...formData, Venue: e.target.value })
+            }
+            className="w-full border p-2 rounded"
             required
           />
-
         </div>
 
-
         <div>
-
-          <label className="block text-sm font-medium text-slate-700 mb-2">
-            Maximum Participants
-          </label>
-
+          <label>Maximum Participants</label>
           <input
             type="number"
             min="1"
             placeholder="Enter Maximum Participants"
             value={formData.MaxParticipants}
-            onChange={(e) => setFormData({
-              ...formData,
-              MaxParticipants: e.target.value
-            })}
-            className="w-full border border-slate-300 rounded-lg px-4 py-3
-            outline-none focus:ring-2 focus:ring-blue-500"
+            onChange={(e) =>
+              setFormData({ ...formData, MaxParticipants: e.target.value })
+            }
+            className="w-full border p-2 rounded"
             required
           />
-
         </div>
-
 
         <div>
-
-          <label className="block text-sm font-medium text-slate-700 mb-2">
-            Registration Status
-          </label>
-
+          <label>Registration Status</label>
           <select
             value={formData.RegStatus}
-            onChange={(e) => setFormData({
-              ...formData,
-              RegStatus: e.target.value
-            })}
-            className="w-full border border-slate-300 rounded-lg px-4 py-3
-            bg-white outline-none focus:ring-2 focus:ring-blue-500"
-            required>
-
-            <option value="">
-              Select Registration Status
-            </option>
-
-            <option value="Open">
-              Open
-            </option>
-
-            <option value="Closed">
-              Closed
-            </option>
-
+            onChange={(e) =>
+              setFormData({ ...formData, RegStatus: e.target.value })
+            }
+            className="w-full border p-2 rounded"
+            required
+          >
+            <option value="">Select Status</option>
+            <option value="Open">Open</option>
+            <option value="Closed">Closed</option>
           </select>
-
         </div>
 
-
-        {/* SUBMIT */}
         <button
           type="submit"
-          className="w-full bg-blue-600 hover:bg-blue-700
-          text-white font-semibold py-3 rounded-lg
-          transition duration-200"
+          className="w-full bg-blue-600 text-white p-2 rounded"
         >
-
-          {editId
-            ? "Update Event"
-            : "Add Event"}
-
+          {editId ? "Update Event" : "Add Event"}
         </button>
 
-
-        {/* CANCEL */}
         {editId && (
-
           <button
             type="button"
             onClick={() => {
-
               setFormData({
                 Eventname: "",
                 EventType: "",
@@ -242,14 +138,11 @@ function EventForm({
                 MaxParticipants: "",
                 RegStatus: ""
               });
-
-            }}
-            className="w-full bg-slate-200 hover:bg-slate-300
-            text-slate-700 font-semibold py-3 rounded-lg"
+              }}
+            className="w-full bg-gray-200 p-2 rounded"
           >
             Cancel
           </button>
-
         )}
 
       </form>

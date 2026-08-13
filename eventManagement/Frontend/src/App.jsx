@@ -1,34 +1,33 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
 
-// import Header from "./components/Header";
+import Header from "./components/Header";
 import EventForm from "./components/EventForm";
 import EventCard from "./components/EventCard";
+import Footer from "./components/Footer";
 
 function App() {
+  <Header />
 
   const [events, setevents] = useState([]);
 
   const [eventData, seteventData] = useState({
-  Eventname: "",
-  EventType: "",
-  ResourcePerson: "",
-  EventDate: "",
-  Venue: "",
-  MaxParticipants: "",
-  RegStatus:""
-});
+    Eventname: "",
+    EventType: "",
+    ResourcePerson: "",
+    EventDate: "",
+    Venue: "",
+    MaxParticipants: "",
+    RegStatus: ""
+  });
 
   const [editId, setEditId] = useState(null);
 
-  // READ
   const getEventData = async () => {
 
     try {
 
-      const response = await axios.get(
-        "http://localhost:5000/api/events"
-      );
+      const response = await axios.get("http://localhost:5000/api/events");
 
       setevents(response.data);
 
@@ -44,7 +43,6 @@ function App() {
     getEventData();
   }, []);
 
-  // CREATE / UPDATE
   const handleSubmit = async (e) => {
 
     e.preventDefault();
@@ -69,15 +67,15 @@ function App() {
 
       }
 
-seteventData({
-  Eventname: "",
-  EventType: "",
-  ResourcePerson: "",
-  EventDate: "",
-  Venue: "",
-  MaxParticipants: "",
-  RegStatus:""
-});
+      seteventData({
+        Eventname: "",
+        EventType: "",
+        ResourcePerson: "",
+        EventDate: "",
+        Venue: "",
+        MaxParticipants: "",
+        RegStatus: ""
+      });
 
       getEventData();
 
@@ -89,26 +87,26 @@ seteventData({
 
   };
 
-  // EDIT
-const editEventData = (events) => {
+  const editEventData = (event) => {
 
-  seteventData({
-  Eventname: events.Eventname,
-  EventType: events.EventType,
-  ResourcePerson: events.ResourcePerson,
-  EventDate: events.EventDate,
-  Venue: events.Venue,
-  MaxParticipants: events.MaxParticipants,
-  RegStatus:events.RegStatus
-  });
+    seteventData({
+      Eventname: event.Eventname,
+      EventType: event.EventType,
+      ResourcePerson: event.ResourcePerson,
+      EventDate: event.EventDate,
+      Venue: event.Venue,
+      MaxParticipants: event.MaxParticipants,
+      RegStatus: event.RegStatus
+    });
 
-  setEditId(events._id);
+    setEditId(event._id);
 
-  window.scrollTo({
-    top: 0,
-    behavior: "smooth"
-  });
-};
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+
+  };
 
   const deleteEventData = async (id) => {
 
@@ -118,9 +116,7 @@ const editEventData = (events) => {
 
     try {
 
-      await axios.delete(
-        `http://localhost:5000/api/events/${id}`
-      );
+      await axios.delete(`http://localhost:5000/api/events/${id}`);
 
       getEventData();
 
@@ -133,29 +129,29 @@ const editEventData = (events) => {
   };
 
   return (
+    
 
-    <div className="min-h-screen bg-slate-100 flex flex-col">
+    <div className="min-h-screen bg-gray-100">
 
-      {/* <Header /> */}
+      <Header />
 
-      <main className="flex-1 max-w-7xl w-full mx-auto px-6 py-10">
+      <main className="max-w-7xl mx-auto p-6">
 
-        <div className="mb-10">
+        <div className="mb-8">
 
-          <h1 className="text-3xl md:text-4xl font-bold text-slate-900">
+          <h1 className="text-3xl font-bold">
             College Event Management System
           </h1>
 
-          <p className="text-slate-500 mt-2">
+          <p className="text-gray-500 mt-2">
             Add, View, Update and Delete records
           </p>
 
         </div>
 
-        <div className="grid lg:grid-cols-3 gap-8">
+        <div className="grid lg:grid-cols-3 gap-6">
 
-          {/* Form */}
-          <div className="lg:col-span-1">
+          <div>
 
             <EventForm
               formData={eventData}
@@ -168,21 +164,19 @@ const editEventData = (events) => {
 
           <div className="lg:col-span-2">
 
-
             {events.length === 0 ? (
 
-              <div className="bg-white rounded-2xl shadow-md p-12 text-center">
+              <div className="bg-white p-10 text-center rounded-lg shadow">
 
-                <div className="text-5xl mb-4">
+                <div className="text-4xl">
                   👨‍🎓
                 </div>
-
 
               </div>
 
             ) : (
 
-              <div className="grid md:grid-cols-2 gap-6">
+              <div className="grid md:grid-cols-2 gap-5">
 
                 {events.map((event) => (
 
@@ -204,7 +198,7 @@ const editEventData = (events) => {
         </div>
 
       </main>
-
+      <Footer />
 
     </div>
 
