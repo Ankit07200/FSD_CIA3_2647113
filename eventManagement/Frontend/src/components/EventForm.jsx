@@ -12,13 +12,13 @@ function EventForm({
       <div className="mb-6">
 
         <h2 className="text-xl font-bold text-slate-800">
-          {editId ? "Edit Student" : "Add new item"}
+          {editId ? "Edit Event" : "Add New Event"}
         </h2>
 
         <p className="text-sm text-slate-500 mt-1">
           {editId
-            ? "Update student information"
-            : "Enter student details below"}
+            ? "Update event information"
+            : "Enter event details below"}
         </p>
 
       </div>
@@ -28,13 +28,17 @@ function EventForm({
 
         <div>
           <label className="block text-sm font-medium text-slate-700 mb-2">
-           EventName
-           </label>
+            EventName
+          </label>
 
           <input
-            type="text" placeholder="Enter Event Name " value={formData.name} onChange={(e) =>setFormData({...formData,name: e.target.value
-              })
-            }
+            type="text"
+            placeholder="Enter Event Name"
+            value={formData.Eventname}
+            onChange={(e) => setFormData({
+              ...formData,
+              Eventname: e.target.value
+            })}
             className="w-full border border-slate-300 rounded-lg px-4 py-3
             outline-none focus:ring-2 focus:ring-blue-500"
             required
@@ -49,10 +53,11 @@ function EventForm({
           </label>
 
           <select
-            value={formData.department}
-            onChange={(e) =>setFormData({...formData,department: e.target.value
-              })
-            }
+            value={formData.EventType}
+            onChange={(e) => setFormData({
+              ...formData,
+              EventType: e.target.value
+            })}
             className="w-full border border-slate-300 rounded-lg px-4 py-3
             bg-white outline-none focus:ring-2 focus:ring-blue-500"
             required>
@@ -88,14 +93,17 @@ function EventForm({
         <div>
 
           <label className="block text-sm font-medium text-slate-700 mb-2">
-           Resourse Person
+            Resource Person
           </label>
 
           <input
-            type="text" placeholder="Enter Resourse Person" value={formData.name} onChange={(e) =>
-              setFormData({...formData,name: e.target.value
-              })
-            }
+            type="text"
+            placeholder="Enter Resource Person"
+            value={formData.ResourcePerson}
+            onChange={(e) => setFormData({
+              ...formData,
+              ResourcePerson: e.target.value
+            })}
             className="w-full border border-slate-300 rounded-lg px-4 py-3
             outline-none focus:ring-2 focus:ring-blue-500"
             required
@@ -110,10 +118,13 @@ function EventForm({
             EventDate
           </label>
 
-          <input type="date" value={formData.email} onChange={(e) =>
-              setFormData({...formData,email: e.target.value
-              })
-            }
+          <input
+            type="date"
+            value={formData.EventDate}
+            onChange={(e) => setFormData({
+              ...formData,
+              EventDate: e.target.value
+            })}
             className="w-full border border-slate-300 rounded-lg px-4 py-3
             outline-none focus:ring-2 focus:ring-blue-500"
             required
@@ -129,13 +140,13 @@ function EventForm({
           </label>
 
           <input
-            type="String"
+            type="text"
             placeholder="Enter Venue"
-            value={formData.age}
-            onChange={(e) =>
-              setFormData({...formData,age: e.target.value
-              })
-            }
+            value={formData.Venue}
+            onChange={(e) => setFormData({
+              ...formData,
+              Venue: e.target.value
+            })}
             className="w-full border border-slate-300 rounded-lg px-4 py-3
             outline-none focus:ring-2 focus:ring-blue-500"
             required
@@ -144,23 +155,21 @@ function EventForm({
         </div>
 
 
-
-        {/* DATE */}
         <div>
 
           <label className="block text-sm font-medium text-slate-700 mb-2">
-            Date of Birth
+            Maximum Participants
           </label>
 
           <input
-            type="date"
-            value={formData.dob}
-            onChange={(e) =>
-              setFormData({
-                ...formData,
-                dob: e.target.value
-              })
-            }
+            type="number"
+            min="1"
+            placeholder="Enter Maximum Participants"
+            value={formData.MaxParticipants}
+            onChange={(e) => setFormData({
+              ...formData,
+              MaxParticipants: e.target.value
+            })}
             className="w-full border border-slate-300 rounded-lg px-4 py-3
             outline-none focus:ring-2 focus:ring-blue-500"
             required
@@ -169,87 +178,35 @@ function EventForm({
         </div>
 
 
-        {/* RADIO BUTTON */}
         <div>
 
-          <label className="block text-sm font-medium text-slate-700 mb-3">
-            Gender
+          <label className="block text-sm font-medium text-slate-700 mb-2">
+            Registration Status
           </label>
 
-          <div className="flex gap-6">
+          <select
+            value={formData.RegStatus}
+            onChange={(e) => setFormData({
+              ...formData,
+              RegStatus: e.target.value
+            })}
+            className="w-full border border-slate-300 rounded-lg px-4 py-3
+            bg-white outline-none focus:ring-2 focus:ring-blue-500"
+            required>
 
-            {/* Male */}
-            <label className="flex items-center gap-2 cursor-pointer">
+            <option value="">
+              Select Registration Status
+            </option>
 
-              <input
-                type="radio"
-                name="gender"
-                value="Male"
-                checked={formData.gender === "Male"}
-                onChange={(e) =>
-                  setFormData({
-                    ...formData,
-                    gender: e.target.value
-                  })
-                }
-                className="w-4 h-4 accent-blue-600"
-              />
+            <option value="Open">
+              Open
+            </option>
 
-              <span className="text-sm text-slate-700">
-                Male
-              </span>
+            <option value="Closed">
+              Closed
+            </option>
 
-            </label>
-
-
-            {/* Female */}
-            <label className="flex items-center gap-2 cursor-pointer">
-
-              <input
-                type="radio"
-                name="gender"
-                value="Female"
-                checked={formData.gender === "Female"}
-                onChange={(e) =>
-                  setFormData({
-                    ...formData,
-                    gender: e.target.value
-                  })
-                }
-                className="w-4 h-4 accent-blue-600"
-              />
-
-              <span className="text-sm text-slate-700">
-                Female
-              </span>
-
-            </label>
-
-
-            {/* Other */}
-            <label className="flex items-center gap-2 cursor-pointer">
-
-              <input
-                type="radio"
-                name="gender"
-                value="Other"
-                checked={formData.gender === "Other"}
-                onChange={(e) =>
-                  setFormData({
-                    ...formData,
-                    gender: e.target.value
-                  })
-                }
-                className="w-4 h-4 accent-blue-600"
-              />
-
-              <span className="text-sm text-slate-700">
-                Other
-              </span>
-
-            </label>
-
-          </div>
+          </select>
 
         </div>
 
@@ -263,8 +220,8 @@ function EventForm({
         >
 
           {editId
-            ? "Update Student"
-            : "Add Student"}
+            ? "Update Event"
+            : "Add Event"}
 
         </button>
 
@@ -277,12 +234,13 @@ function EventForm({
             onClick={() => {
 
               setFormData({
-                name: "",
-                email: "",
-                age: "",
-                department: "",
-                dob: "",
-                gender: ""
+                Eventname: "",
+                EventType: "",
+                ResourcePerson: "",
+                EventDate: "",
+                Venue: "",
+                MaxParticipants: "",
+                RegStatus: ""
               });
 
             }}

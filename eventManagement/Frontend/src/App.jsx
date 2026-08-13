@@ -1,19 +1,18 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
 
-import Header from "./components/Header";
-import StudentForm from "./components/EventForm";
-import StudentCard from "./components/EventCard";
+// import Header from "./components/Header";
+import EventForm from "./components/EventForm";
+import EventCard from "./components/EventCard";
 
 function App() {
 
   const [events, setevents] = useState([]);
-  //students,setstudents
 
-  const [eventData, seteventData] = useState({   //formData, setFormData
+  const [eventData, seteventData] = useState({
   Eventname: "",
   EventType: "",
-  ResousePerson: "",
+  ResourcePerson: "",
   EventDate: "",
   Venue: "",
   MaxParticipants: "",
@@ -23,12 +22,12 @@ function App() {
   const [editId, setEditId] = useState(null);
 
   // READ
-  const getEventData = async () => {  //getStudents
+  const getEventData = async () => {
 
     try {
 
       const response = await axios.get(
-        "http://localhost:5000/evetns"
+        "http://localhost:5000/api/events"
       );
 
       setevents(response.data);
@@ -55,7 +54,7 @@ function App() {
       if (editId) {
 
         await axios.put(
-          `http://localhost:5000/events/${editId}`,
+          `http://localhost:5000/api/events/${editId}`,
           eventData
         );
 
@@ -64,7 +63,7 @@ function App() {
       } else {
 
         await axios.post(
-          "http://localhost:5000/events",
+          "http://localhost:5000/api/events",
           eventData
         );
 
@@ -73,7 +72,7 @@ function App() {
 seteventData({
   Eventname: "",
   EventType: "",
-  ResousePerson: "",
+  ResourcePerson: "",
   EventDate: "",
   Venue: "",
   MaxParticipants: "",
@@ -93,10 +92,10 @@ seteventData({
   // EDIT
 const editEventData = (events) => {
 
-  setFormData({
+  seteventData({
   Eventname: events.Eventname,
   EventType: events.EventType,
-  ResousePerson: events.ResousePerson,
+  ResourcePerson: events.ResourcePerson,
   EventDate: events.EventDate,
   Venue: events.Venue,
   MaxParticipants: events.MaxParticipants,
@@ -113,10 +112,14 @@ const editEventData = (events) => {
 
   const deleteEventData = async (id) => {
 
+    if (!window.confirm("Are you sure you want to delete this event?")) {
+      return;
+    }
+
     try {
 
       await axios.delete(
-        `http://localhost:5000/events/${id}`
+        `http://localhost:5000/api/events/${id}`
       );
 
       getEventData();
@@ -133,11 +136,10 @@ const editEventData = (events) => {
 
     <div className="min-h-screen bg-slate-100 flex flex-col">
 
-      <Header />
+      {/* <Header /> */}
 
       <main className="flex-1 max-w-7xl w-full mx-auto px-6 py-10">
 
-        {/* Page Heading */}
         <div className="mb-10">
 
           <h1 className="text-3xl md:text-4xl font-bold text-slate-900">
@@ -156,8 +158,8 @@ const editEventData = (events) => {
           <div className="lg:col-span-1">
 
             <EventForm
-              formData={formData}
-              setFormData={setFormData}
+              formData={eventData}
+              setFormData={seteventData}
               handleSubmit={handleSubmit}
               editId={editId}
             />
@@ -166,26 +168,6 @@ const editEventData = (events) => {
 
           <div className="lg:col-span-2">
 
-            <div className="flex items-center justify-between mb-5">
-
-              <div>
-
-                <h2 className="text-xl font-bold text-slate-800">
-                  Registrations
-                </h2>
-
-                <p className="text-sm text-slate-500">
-                  {events.length} Events
-                  {events.length !== 1 ? "e" : ""} registered
-                </p>
-
-              </div>
-
-              <div className="bg-blue-100 text-blue-700 px-4 py-2 rounded-full text-sm font-semibold">
-                {events.length}
-              </div>
-
-            </div>
 
             {events.length === 0 ? (
 
@@ -202,13 +184,13 @@ const editEventData = (events) => {
 
               <div className="grid md:grid-cols-2 gap-6">
 
-                {events.map((events) => (
+                {events.map((event) => (
 
-                  <StudentCard
-                    key={student._id}
-                    student={student}
-                    editStudent={editStudent}
-                    deleteStudent={deleteStudent}
+                  <EventCard
+                    key={event._id}
+                    event={event}
+                    editEvent={editEventData}
+                    deleteEvent={deleteEventData}
                   />
 
                 ))}
